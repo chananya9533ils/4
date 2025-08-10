@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Notes</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="shortcut icon" href="logo.png" type="image/x-icon" />
+</head>  <!--  start to html code -->
+<body>
+  <!-- Header   has logo button, title, slogan, and moon button -->
+  <header>
+    <button id="homeBtn" class="logo-btn" title="Return to home page" type="button">
+      <img src="logo.png" alt="Home Logo" style="height: 32px;" />
+    </button>
+    <div class="title-group">
+      <h1 class="main-title app-title">Secure Notes</h1>
+      <div class="slogan">Secure Today, Safe Tomorrow</div>
+    </div>
+    <button id="darkModeToggle" class="dark-toggle" title="Toggle dark mode" type="button">🌙</button>
+  </header>
+
+  <!-- Message Bar -->
+  <div id="messageBar" role="alert"></div>
+
+  <!-- Recent Notes Panel -->
+  <aside id="recentNotesPanel">
+    <div class="panel-header">
+     <button id="RecentNotesContainer"  onclick=""> <h3>Recent Notes</h3> </button>
+      <button id="closeRecentBtn" type="button" title="Close recent notes">✖</button>
+    </div>
+    <ul id="recentNotesList"></ul>
+  </aside>
+
+  <!-- Main Content container is the name of the white page-->
+  <main class="container">
+
+    <!-- Save New Note -->
+    <section>
+      <h2>Save a New Note</h2>
+
+      <label for="noteId" aria-label="Note ID">Note ID:</label>
+      <div class="inline-field" style="display:flex; gap:8px; align-items:center;">
+        <input type="text" id="noteId" placeholder="e.g. recipe42" />
+        <button class="copy-btn" type="button" id="copyNoteIdBtn" aria-label="Copy Note ID">📋</button>
+      </div>
+      
+
+      <label for="password">Password (4-digit):</label>
+      <input type="password" id="password" maxlength="4" />
+      <div id="passwordStrength"></div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="requirePin" />
+        <label for="requirePin">Require PIN</label>
+      </div>
+
+      <div id="pinContainer" style="display:none; position: relative;">
+        <label for="pin">PIN (4-digit):</label>
+        <input type="password" id="pin" maxlength="4" />
+        <span class="toggle-visibility" onclick="toggleVisibility('pin')"></span>
+      </div>
+    
+
+
+      <label for="noteContent">Note Content:</label>
+      <textarea id="noteContent" placeholder="Write your note here..."></textarea>
+
+
+      <!-- Memory Aid Options -->
+      <fieldset>
+        <legend><strong>Memory Aid Options:</strong></legend>
+
+        <div>
+          <input type="radio" id="memoryOptionHint" name="memoryAidOption" value="hint" />
+          <label for="memoryOptionHint">Add a password hint</label>
+        </div>
+
+        <div id="hintInputContainer" style="display:none;">
+          <label for="noteIdHint">Hint:</label>
+          <input type="text" id="noteIdHint" maxlength="50" placeholder="Write a hint here" />
+        </div>
+
+        <div>
+          <input type="radio" id="memoryOptionRecent" name="memoryAidOption" value="recent" checked />
+          <label for="memoryOptionRecent">Save to Recent Notes (on this device)</label>
+        </div>
+      </fieldset>
+      
+      
+      <!-- Enable Editing Checkbox -->
+<div class="checkbox-group">
+  <input type="checkbox" id="editToggle" checked />
+  <label for="editToggle">Enable Editing</label>
+</div>
+
+
+      <div class="button-group">
+        <button id="saveBtn" type="button">Save Note</button>
+        <button id="resetBtn" type="button">Reset Form</button>
+      </div>
+    </section>
+
+    <!-- Unlock/Edit/Delete Note -->
+    <section>
+      <h2>Unlock Note</h2>
+
+      
+
+      <label for="unlockNoteId">Note ID:</label>
+      <input type="text" id="unlockNoteId" />
+
+      <label for="unlockPassword">Password:</label>
+      <input type="password" id="unlockPassword" maxlength="4" />
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="unlockUsePin" />
+        <label for="unlockUsePin">Use PIN</label>
+      </div>
+
+      <div id="unlockPinContainer" style="display:none; position: relative;">
+        <label for="unlockPin">PIN:</label>
+        <input type="password" id="unlockPin" maxlength="4" />
+        <span class="toggle-visibility" onclick="toggleVisibility('unlockPin')"></span>
+      </div>
+
+      <label for="unlockedNote">Unlocked Note:</label>
+      <textarea id="unlockedNote" readonly></textarea>
+
+      <button id="copyUnlockedNoteBtn" type="button" class="copy-btn">📋 Copy Note Content</button>
+
+      <div class="button-group">
+        <button id="unlockBtn" type="button">Unlock</button>
+        <button id="editBtn" type="button">Update</button>
+        <button id="deleteBtn" type="button">Delete</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Recent Notes Toggle Button -->
+  <button id="toggleRecentNotesBtn" type="button" title="Show/Hide Recent Notes">📋 Recent Notes</button>
+    
+  <footer><h4>Created by Chananya</h4></footer>
+  
+
+  <script src="index.js"></script>
+</body>
+</html>
